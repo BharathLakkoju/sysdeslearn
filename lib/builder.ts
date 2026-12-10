@@ -30,6 +30,19 @@ export const CATALOG: Kind[] = [
   { id: 'search', name: 'Search index', group: 'Data', blurb: 'Queries and autocomplete.', roles: ['search'], readRps: 2_000, writeRps: 500, cost: 110, replicasMatter: true, writesScale: true },
   { id: 'queue', name: 'Queue', group: 'Async', blurb: 'Buffers bursts between app servers and workers.', roles: ['queue'], readRps: 0, writeRps: 10_000, cost: 55, replicasMatter: true, writesScale: true },
   { id: 'stream', name: 'Stream log', group: 'Async', blurb: 'Ordered high-rate events. Also counts as a queue.', roles: ['stream', 'queue'], readRps: 0, writeRps: 50_000, cost: 70, replicasMatter: true, writesScale: true },
+  { id: 'dns', name: 'DNS', group: 'Edge', blurb: 'Resolves names to a front door. Draw it. It does not absorb load.', roles: [], readRps: 0, writeRps: 0, cost: 0, replicasMatter: false, writesScale: false },
+  { id: 'gateway', name: 'API gateway', group: 'Edge', blurb: 'Auth, routing, and edge policy in front of services. Not a load balancer.', roles: [], readRps: 0, writeRps: 0, cost: 40, replicasMatter: false, writesScale: false },
+  { id: 'ws', name: 'WebSocket gateway', group: 'Edge', blurb: 'Holds long-lived connections for chat, presence, and live location.', roles: [], readRps: 0, writeRps: 0, cost: 55, replicasMatter: true, writesScale: false },
+  { id: 'ratelimit', name: 'Rate limiter', group: 'Edge', blurb: 'Throttles a key before it reaches the app. Pair it with a cache for counters.', roles: [], readRps: 0, writeRps: 0, cost: 30, replicasMatter: true, writesScale: false },
+  { id: 'scheduler', name: 'Scheduler', group: 'Compute', blurb: 'Cron, delayed jobs, and lease renewals off the request path.', roles: [], readRps: 0, writeRps: 0, cost: 35, replicasMatter: true, writesScale: false },
+  { id: 'notify', name: 'Notification service', group: 'Compute', blurb: 'Push, email, and SMS fan-out. Draw it next to a queue.', roles: [], readRps: 0, writeRps: 0, cost: 40, replicasMatter: true, writesScale: false },
+  { id: 'idgen', name: 'ID generator', group: 'Compute', blurb: 'Hands out unique codes or snowflakes so app servers skip coordination.', roles: [], readRps: 0, writeRps: 5_000, cost: 25, replicasMatter: true, writesScale: true },
+  { id: 'ml', name: 'Model server', group: 'Compute', blurb: 'Ranking, embeddings, and inference. Scale replicas with QPS.', roles: [], readRps: 200, writeRps: 0, cost: 90, replicasMatter: true, writesScale: false },
+  { id: 'config', name: 'Config service', group: 'Compute', blurb: 'Feature flags, rules, and control-plane settings.', roles: [], readRps: 2_000, writeRps: 50, cost: 20, replicasMatter: true, writesScale: true },
+  { id: 'tsdb', name: 'Time-series store', group: 'Data', blurb: 'Metrics, IoT samples, and other append-only series. Counts as NoSQL.', roles: ['nosql'], readRps: 6_000, writeRps: 8_000, cost: 110, replicasMatter: true, writesScale: true },
+  { id: 'graph', name: 'Graph store', group: 'Data', blurb: 'Follows, friends, and other edge queries. Counts as NoSQL.', roles: ['nosql'], readRps: 4_000, writeRps: 1_200, cost: 120, replicasMatter: true, writesScale: true },
+  { id: 'vector', name: 'Vector index', group: 'Data', blurb: 'Nearest-neighbor search over embeddings. Counts as search.', roles: ['search'], readRps: 1_500, writeRps: 400, cost: 130, replicasMatter: true, writesScale: true },
+  { id: 'analytics', name: 'Analytics store', group: 'Data', blurb: 'Click and event warehouse. Draw it. It is not the source of truth.', roles: [], readRps: 3_000, writeRps: 8_000, cost: 80, replicasMatter: true, writesScale: true },
 ];
 
 export const kindById: Record<string, Kind> = Object.fromEntries(CATALOG.map(k => [k.id, k]));
