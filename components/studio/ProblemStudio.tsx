@@ -11,7 +11,6 @@ import {
   ReactFlowProvider,
   useReactFlow,
   type Connection,
-  type Edge,
   type EdgeChangeset,
   type NodeChangeset,
 } from '@xyflow/react';
@@ -45,6 +44,8 @@ import { useProgress } from '@/components/ProgressProvider';
 import type { Track } from '@/lib/types';
 import ComponentNodeView, { type ComponentNode } from './ComponentNode';
 import { GROUP_ORDER, visualFor, type VisualGroup } from './kindVisual';
+import StudioEdge, { type StudioWire } from './StudioEdge';
+import { wireVerdict } from '@/lib/wiring';
 
 export type StudioProblem = {
   slug: string;
@@ -69,9 +70,10 @@ type LogLine = { id: string; t: number; text: string };
 type Pane = 'brief' | 'inspector' | 'palette';
 
 const nodeTypes = { component: ComponentNodeView };
+const edgeTypes = { studio: StudioEdge };
 const KIND_MIME = 'application/sysdesign-kind';
 const CONNECTION_LINE_STYLE = { stroke: '#f97316', strokeWidth: 1.75 };
-const DEFAULT_EDGE_OPTIONS = { type: 'smoothstep' as const };
+const DEFAULT_EDGE_OPTIONS = { type: 'studio' as const };
 const DELETE_KEYS = ['Backspace', 'Delete'];
 const CARD = { width: 228, height: 60 };
 
@@ -115,16 +117,24 @@ function toFlowNodes(
   );
 }
 
-function toFlowEdges(board: Board, sel: StudioSel): Edge[] {
-  return board.wires.map(w => ({
-    id: w.id,
-    source: w.from,
-    target: w.to,
-    type: 'smoothstep',
-    selected: sel?.kind === 'edge' && sel.id === w.id,
-    markerEnd: { type: MarkerType.ArrowClosed, width: 14, height: 14, color: '#71717a' },
-    style: { stroke: '#71717a', strokeWidth: 1.75 },
-  }));
+function toFlowEdges(board: Board, sel: StudioSel): StudioWire[] {
+  const kinds = new Map(board.nodes.map(n => [n.id, n.kind]));
+  return board.wires.map(w => {
+    const verdict = wireVerdict(kinds.get(w.from) ?? '', kinds.get(w.to) ?? '');
+    const why = verdict.ok ? undefined : verdict.why;
+    const color = why ? '#ef4444' : '#71717a';
+    return {
+      id: w.id,
+      source: w.from,
+      target: w.to,
+      type: 'studio',
+      selected: sel?.kind === 'edge' && sel.id === w.id,
+      className: why ? 'invalid' : undefined,
+      data: { why },
+      markerEnd: { type: MarkerType.ArrowClosed, width: 14, height: 14, color },
+      style: { stroke: color, strokeWidth: 1.75 },
+    };
+  });
 }
 
 function boardFromNodes(next: ComponentNode[], prev: Board): Board {
@@ -240,6 +250,13 @@ function StudioShell({
   const edges = useMemo(() => toFlowEdges(board, sel), [board, sel]);
   const selectedNode = sel?.kind === 'node' ? board.nodes.find(n => n.id === sel.id) : undefined;
   const selectedKind = selectedNode ? kindById[selectedNode.kind] : undefined;
+  const selectedWire = sel?.kind === 'edge' ? board.wires.find(w => w.id === sel.id) : undefined;
+  const selectedWireFrom = selectedWire ? board.nodes.find(n => n.id === selectedWire.from) : undefined;
+  const selectedWireTo = selectedWire ? board.nodes.find(n => n.id === selectedWire.to) : undefined;
+  const selectedWireVerdict =
+    selectedWireFrom && selectedWireTo
+      ? wireVerdict(selectedWireFrom.kind, selectedWireTo.kind)
+      : null;
   const cost = placedCost(board);
   const overBudget = cost > brief.budget + 0.01;
   const q = filter.trim().toLowerCase();
@@ -558,9 +575,17 @@ function StudioShell({
               Remove
             </button>
           </div>
-        ) : sel?.kind === 'edge' ? (
+        ) : selectedWire ? (
           <div className="space-y-3">
-            <p>Connection selected.</p>
+            <p className={selectedWireVerdict && !selectedWireVerdict.ok ? 'text-red-400' : undefined}>
+              {kindById[selectedWireFrom?.kind ?? '']?.name ?? 'Unknown'} →{' '}
+              {kindById[selectedWireTo?.kind ?? '']?.name ?? 'Unknown'}
+            </p>
+            {selectedWireVerdict && !selectedWireVerdict.ok ? (
+              <p className="text-[12px] leading-snug text-red-400">{selectedWireVerdict.why}</p>
+            ) : (
+              <p className="text-[12px] text-zinc-500">This hop is a valid request-path direction.</p>
+            )}
             <button
               onClick={removeSelected}
               className="w-full rounded-md border border-zinc-700 px-3 py-1.5 text-zinc-300 transition hover:bg-zinc-800 active:scale-[0.98]"
@@ -718,6 +743,7 @@ function StudioShell({
                 nodes={nodes}
                 edges={edges}
                 nodeTypes={nodeTypes}
+                edgeTypes={edgeTypes}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onConnect={onConnect}

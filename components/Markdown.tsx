@@ -20,7 +20,7 @@ export default function Markdown({ children }: { children: string }) {
           code: ({ className, children }) => {
             const txt = String(children).replace(/\n$/, '');
             if (/language-mermaid/.test(className || '')) return <MermaidDiagram chart={txt} />;
-            if (className || txt.includes('\n')) return <pre className="overflow-auto rounded-xl bg-slate-900 p-3 text-xs leading-relaxed text-slate-100"><code>{txt}</code></pre>;
+            if (className || txt.includes('\n')) return <pre className="overflow-auto rounded-xl bg-slate-900 p-3 text-xs leading-relaxed text-slate-100 dark:bg-slate-950"><code>{txt}</code></pre>;
             return <code className="rounded bg-slate-100 px-1 py-0.5 text-[0.85em] dark:bg-slate-800">{children}</code>;
           },
         }}

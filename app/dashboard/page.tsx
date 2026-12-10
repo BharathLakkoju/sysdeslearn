@@ -21,7 +21,7 @@ export default function Dashboard() {
       <h2 className="mt-8 mb-3 text-xl font-semibold">Mock interviews</h2>
       {mocks.length ? (
         <div className="card" data-testid="mocks">
-          <svg viewBox="0 0 300 80" className="h-20 w-full"><polyline fill="none" stroke="#6366f1" strokeWidth="2" points={avgs.map((a, i) => `${avgs.length > 1 ? (i / (avgs.length - 1)) * 290 + 5 : 150},${75 - ((a - 1) / 3) * 70}`).join(' ')} />{avgs.map((a, i) => <circle key={i} r="3" fill="#6366f1" cx={avgs.length > 1 ? (i / (avgs.length - 1)) * 290 + 5 : 150} cy={75 - ((a - 1) / 3) * 70} />)}</svg>
+          <svg viewBox="0 0 300 80" className="h-20 w-full"><polyline fill="none" stroke="#C56A3A" strokeWidth="2" points={avgs.map((a, i) => `${avgs.length > 1 ? (i / (avgs.length - 1)) * 290 + 5 : 150},${75 - ((a - 1) / 3) * 70}`).join(' ')} />{avgs.map((a, i) => <circle key={i} r="3" fill="#C56A3A" cx={avgs.length > 1 ? (i / (avgs.length - 1)) * 290 + 5 : 150} cy={75 - ((a - 1) / 3) * 70} />)}</svg>
           <p className="text-sm">{mocks.length} session(s). Weakest areas: {weak.map(([r, v]) => `${r} (${v.toFixed(1)})`).join(', ')}</p>
         </div>) : <p className="text-slate-500">No mock sessions yet. <Link className="text-brand-500" href="/mock/">Start one</Link>.</p>}
       <h2 className="mt-8 mb-3 text-xl font-semibold">Bookmarks</h2>

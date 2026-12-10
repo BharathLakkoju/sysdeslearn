@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { TextField } from './ui/Controls';
 const fmt = (n: number) => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(2) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(2) + ' K' : n.toFixed(2);
 const bytes = (n: number) => { const u = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']; let i = 0; while (n >= 1024 && i < 5) { n /= 1024; i++; } return n.toFixed(2) + ' ' + u[i]; };
 export default function Estimator() {
@@ -11,7 +12,7 @@ export default function Estimator() {
     ['Ingress bandwidth (avg)', bytes(writes * size) + '/s'], ['Egress bandwidth (peak)', bytes(reads * peak * size) + '/s'],
   ];
   const f = (l: string, v: number, s: (n: number) => void) => (
-    <label className="block text-sm">{l}<input type="number" min={0} value={v} onChange={e => s(+e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 dark:border-slate-700" /></label>);
+    <TextField label={l} type="number" min={0} value={v} onChange={n => s(+n)} />);
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="card space-y-3">{f('Daily active users', dau, setDau)}{f('Writes per user per day', wr, setWr)}{f('Reads per user per day', rr, setRr)}{f('Avg object size (bytes)', size, setSize)}{f('Retention (years)', years, setYears)}{f('Peak factor', peak, setPeak)}{f('Replication factor', repl, setRepl)}</div>

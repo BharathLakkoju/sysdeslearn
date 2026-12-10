@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { estimation, latency, failures, cards, type EstQ, type FailQ } from '@/content/drills';
 import { useProgress } from './ProgressProvider';
+import { AppButton, TextField } from './ui/Controls';
 
 type Tab = 'estimate' | 'latency' | 'failure' | 'cards';
 const shuffle = <T,>(a: T[]) => [...a].map(x => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map(x => x[1]);
@@ -29,9 +30,9 @@ function Numeric({ items, seconds }: { items: EstQ[]; seconds: number }) {
       <div className="flex justify-between text-sm text-slate-500"><span>Question {i + 1}/{order.length} · score <b data-testid="score">{score}</b></span><span className={'font-mono ' + (left < 10 ? 'text-red-500' : '')} data-testid="est-timer">{Math.max(left, 0)}s</span></div>
       <p className="font-medium">{q.q}</p>
       {!res ? (
-        <form className="flex gap-2" onSubmit={e => { e.preventDefault(); grade(parseFloat(val)); }}>
-          <input aria-label="Answer" autoFocus value={val} onChange={e => setVal(e.target.value)} placeholder={`number in ${q.unit}`} className="flex-1 rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 dark:border-slate-700" />
-          <button className="btn btn-primary" type="submit">Submit</button></form>
+        <form className="flex items-end gap-2" onSubmit={e => { e.preventDefault(); grade(parseFloat(val)); }}>
+          <TextField hideLabel label="Answer" autoFocus value={val} onChange={setVal} placeholder={`number in ${q.unit}`} className="min-w-0 flex-1" />
+          <AppButton variant="primary" type="submit">Submit</AppButton></form>
       ) : (
         <div className="space-y-2 text-sm"><p data-testid="verdict">{res.msg}</p><p>Answer: <b>{q.value.toLocaleString()} {q.unit}</b>. {q.why}</p>
           <button className="btn btn-primary" onClick={() => { setI(i + 1); setVal(''); setRes(null); }}>{i + 1 >= order.length ? 'Finish' : 'Next'}</button></div>)}

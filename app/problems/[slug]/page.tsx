@@ -1,12 +1,9 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Geist } from 'next/font/google';
 import { problems, getProblem, concepts } from '@/lib/content';
 import MermaidDiagram from '@/components/MermaidDiagram';
 import ProblemStudio from '@/components/studio/ProblemStudio';
 import { derive } from '@/lib/builder';
-
-const geist = Geist({ subsets: ['latin'] });
 
 export const generateStaticParams = () => problems.map(p => ({ slug: p.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const related = concepts.filter(c => c.related.includes(p.slug));
   const brief = derive(p);
   return (
-    <div className={geist.className}>
+    <div>
       <ProblemStudio
         problem={{
           slug: p.slug,

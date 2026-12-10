@@ -3,7 +3,17 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import { ProgressProvider } from '@/components/ProgressProvider';
 
-export const metadata: Metadata = { title: 'SysDesign Dojo — System Design Practice', description: 'Practice HLD, LLD and classic system design interview problems with diagrams, trade-offs and progress tracking.' };
+export const metadata: Metadata = {
+  title: 'SysDesign Dojo — System Design Practice',
+  description: 'Practice HLD, LLD and classic system design interview problems with diagrams, trade-offs and progress tracking.',
+};
+
+export const viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
+    { media: '(prefers-color-scheme: dark)', color: '#14161C' },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

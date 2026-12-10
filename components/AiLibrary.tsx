@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Fuse from 'fuse.js';
 import { CheckCircle2 } from 'lucide-react';
 import { useProgress } from './ProgressProvider';
+import { FieldRow, SearchField, SelectField } from './ui/Controls';
 
 export interface AiItem { id: string; kind: string; group: string; title: string; summary: string; chars: number }
 const KINDS: Record<string, string> = { All: 'All', question: 'Questions', scenario: 'Scenarios', exercise: 'Whiteboard', 'case-study': 'Case studies', guide: 'Guides' };
@@ -14,14 +15,18 @@ export default function AiLibrary({ items }: { items: AiItem[] }) {
   const fuse = useMemo(() => new Fuse(items, { keys: ['title', 'group', 'summary'], threshold: 0.3 }), [items]);
   const groups = useMemo(() => ['All', ...Array.from(new Set(items.filter(i => kind === 'All' || i.kind === kind).map(i => i.group)))], [items, kind]);
   const list = (q.trim() ? fuse.search(q).map(r => r.item) : items).filter(i => (kind === 'All' || i.kind === kind) && (group === 'All' || i.group === group));
-  const sel = 'rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900';
   return (
     <div>
-      <div className="mb-4 flex flex-wrap gap-2">
-        <input aria-label="Search" placeholder="Search AI system design questions…" value={q} onChange={e => setQ(e.target.value)} className={sel + ' min-w-[220px] flex-1'} />
-        <select aria-label="Kind" className={sel} value={kind} onChange={e => { setKind(e.target.value); setGroup('All'); }}>{Object.entries(KINDS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
-        <select aria-label="Topic" className={sel + ' max-w-[260px]'} value={group} onChange={e => setGroup(e.target.value)}>{groups.map(g => <option key={g}>{g}</option>)}</select>
-      </div>
+      <FieldRow>
+        <SearchField label="Search" placeholder="Search AI system design questions…" value={q} onChange={setQ} />
+        <SelectField
+          label="Kind"
+          value={kind}
+          onChange={v => { setKind(v); setGroup('All'); }}
+          options={Object.entries(KINDS).map(([value, label]) => ({ value, label }))}
+        />
+        <SelectField label="Topic" value={group} onChange={setGroup} options={groups} className="max-w-[260px]" />
+      </FieldRow>
       <p className="mb-3 text-sm text-slate-500" data-testid="count">{list.length} items</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {list.map(i => (
