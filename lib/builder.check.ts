@@ -1,4 +1,4 @@
-import { derive, grade, parseWorkload, referenceBoard, type Board } from './builder';
+import { CATALOG, derive, grade, kindById, parseGrade, parseWorkload, referenceBoard, type Board } from './builder';
 import type { Problem } from './types';
 
 const fail = (msg: string) => {
@@ -46,6 +46,88 @@ const fat = referenceBoard(easy);
 fat.nodes = fat.nodes.map(n => ({ ...n, replicas: n.kind === 'client' || n.kind === 'lb' ? 1 : 400 }));
 const fatGrade = grade(fat, easy);
 if (fatGrade.checks.find(c => c.id === 'cost')?.pass) fail('400 replicas should blow the budget');
+
+if (parseGrade(null) !== null) fail('null grade should miss');
+if (parseGrade('{') !== null) fail('broken json grade should miss');
+if (parseGrade(JSON.stringify(easyGrade))?.score !== easyGrade.score) fail('saved grade should round-trip');
+
+const extra = [
+  'dns',
+  'gateway',
+  'ws',
+  'ratelimit',
+  'scheduler',
+  'notify',
+  'idgen',
+  'ml',
+  'config',
+  'tsdb',
+  'graph',
+  'vector',
+  'analytics',
+];
+for (const id of extra) if (!kindById[id]) fail('catalog missing ' + id);
+if (new Set(CATALOG.map(k => k.id)).size !== CATALOG.length) fail('duplicate catalog ids');
+
+const gatewayBoard: Board = {
+  nodes: [
+    { id: 'c', kind: 'client', x: 0, y: 0, replicas: 1 },
+    { id: 'g', kind: 'gateway', x: 80, y: 0, replicas: 1 },
+    { id: 'a', kind: 'api', x: 160, y: 0, replicas: 2 },
+  ],
+  wires: [
+    { id: 'w1', from: 'c', to: 'g' },
+    { id: 'w2', from: 'g', to: 'a' },
+  ],
+};
+if (grade(gatewayBoard, easy).checks.find(c => c.id === 'lb')?.pass) fail('api gateway must not pass the load balancer check');
+
+const searchNeed = derive(base({ title: 'Design search', tags: ['search'], summary: 'Typeahead over documents.', functional: ['Search'] }));
+const vectorBoard: Board = {
+  nodes: [
+    { id: 'c', kind: 'client', x: 0, y: 0, replicas: 1 },
+    { id: 'lb', kind: 'lb', x: 80, y: 0, replicas: 1 },
+    { id: 'a', kind: 'api', x: 160, y: 0, replicas: 2 },
+    { id: 'v', kind: 'vector', x: 240, y: 0, replicas: 2 },
+  ],
+  wires: [
+    { id: 'w1', from: 'c', to: 'lb' },
+    { id: 'w2', from: 'lb', to: 'a' },
+    { id: 'w3', from: 'a', to: 'v' },
+  ],
+};
+if (!grade(vectorBoard, searchNeed).checks.find(c => c.id === 'need-search')?.pass) fail('vector index should satisfy search');
+
+const kvNeed = derive(base({ title: 'Design a key-value store', tags: ['dynamo'], summary: 'Partitioned kv.', functional: ['Get'] }));
+const tsBoard: Board = {
+  nodes: [
+    { id: 'c', kind: 'client', x: 0, y: 0, replicas: 1 },
+    { id: 'lb', kind: 'lb', x: 80, y: 0, replicas: 1 },
+    { id: 'a', kind: 'api', x: 160, y: 0, replicas: 2 },
+    { id: 't', kind: 'tsdb', x: 240, y: 0, replicas: 2 },
+  ],
+  wires: [
+    { id: 'w1', from: 'c', to: 'lb' },
+    { id: 'w2', from: 'lb', to: 'a' },
+    { id: 'w3', from: 'a', to: 't' },
+  ],
+};
+if (!grade(tsBoard, kvNeed).checks.find(c => c.id === 'need-store')?.pass) fail('time-series store should satisfy a NoSQL store need');
+
+const analyticsBoard: Board = {
+  nodes: [
+    { id: 'c', kind: 'client', x: 0, y: 0, replicas: 1 },
+    { id: 'lb', kind: 'lb', x: 80, y: 0, replicas: 1 },
+    { id: 'a', kind: 'api', x: 160, y: 0, replicas: 2 },
+    { id: 'an', kind: 'analytics', x: 240, y: 0, replicas: 2 },
+  ],
+  wires: [
+    { id: 'w1', from: 'c', to: 'lb' },
+    { id: 'w2', from: 'lb', to: 'a' },
+    { id: 'w3', from: 'a', to: 'an' },
+  ],
+};
+if (grade(analyticsBoard, easy).checks.find(c => c.id === 'need-store')?.pass) fail('analytics store must not count as the source of truth');
 
 console.log('builder checks passed');
 console.log('easy budget', easy.budget, 'score', ref.score);
