@@ -1,0 +1,13 @@
+import type { Problem } from '@/lib/types';
+import { batch1 } from './b01-social';
+import { batch2 } from './b02-collab';
+import { batch3 } from './b03-commerce';
+import { batch4 } from './b04-infra';
+import { batch5 } from './b05-data';
+import { batch6 } from './b06-storage';
+import { batch7 } from './b07-geo-iot';
+import { batch8 } from './b08-security';
+import { batch9 } from './b09-games-misc';
+import { batch10 } from './b10-lld';
+import { batch11 } from './b11-realtime';
+export const generated: Problem[] = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6, ...batch7, ...batch8, ...batch9, ...batch10, ...batch11];
