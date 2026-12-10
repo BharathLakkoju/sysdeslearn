@@ -444,3 +444,14 @@ export function parseBoard(raw: string | null): Board {
     return EMPTY;
   }
 }
+
+export function parseGrade(raw: string | null): Grade | null {
+  if (!raw) return null;
+  try {
+    const g = JSON.parse(raw) as Partial<Grade>;
+    if (!g || typeof g.passed !== 'boolean' || typeof g.score !== 'number' || !g.sim) return null;
+    return g as Grade;
+  } catch {
+    return null;
+  }
+}

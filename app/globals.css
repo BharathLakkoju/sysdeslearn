@@ -7,3 +7,50 @@ body { @apply bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-200; }
 .btn-primary { @apply border-brand-600 bg-brand-600 text-white hover:bg-brand-500 dark:hover:bg-brand-500; }
 .prose-sd p { @apply my-2 leading-relaxed; }
 .prose-sd ul, ul.prose-sd { @apply my-2 list-disc pl-6 space-y-1; }
+
+.studio-flow {
+  --xy-background-color: #0c0d10;
+  --xy-node-border-default: transparent;
+  --xy-node-boxshadow-default: none;
+  --xy-controls-button-background-color: #18181b;
+  --xy-controls-button-background-color-hover: #27272a;
+  --xy-controls-button-border-color: #27272a;
+  --xy-controls-button-color: #a1a1aa;
+  background: #0c0d10;
+}
+.studio-flow .react-flow__edge-path {
+  stroke: #71717a;
+}
+.studio-flow .react-flow__edge.selected .react-flow__edge-path,
+.studio-flow .react-flow__edge:focus .react-flow__edge-path {
+  stroke: #f97316;
+}
+.studio-flow .react-flow__connection-path {
+  stroke: #f97316;
+}
+.studio-flow .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.studio-flow .react-flow__attribution {
+  background: transparent;
+  color: #52525b;
+}
+.studio-editorial .card {
+  background: #18181b;
+  border-color: #27272a;
+}
+body:has(.studio-root) {
+  overflow: hidden;
+}
+body:has(.studio-root) > header,
+body:has(.studio-root) > footer {
+  display: none;
+}
+body:has(.studio-root) > main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}

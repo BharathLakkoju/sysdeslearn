@@ -1,4 +1,4 @@
-import { derive, grade, parseWorkload, referenceBoard, type Board } from './builder';
+import { derive, grade, parseGrade, parseWorkload, referenceBoard, type Board } from './builder';
 import type { Problem } from './types';
 
 const fail = (msg: string) => {
@@ -46,6 +46,10 @@ const fat = referenceBoard(easy);
 fat.nodes = fat.nodes.map(n => ({ ...n, replicas: n.kind === 'client' || n.kind === 'lb' ? 1 : 400 }));
 const fatGrade = grade(fat, easy);
 if (fatGrade.checks.find(c => c.id === 'cost')?.pass) fail('400 replicas should blow the budget');
+
+if (parseGrade(null) !== null) fail('null grade should miss');
+if (parseGrade('{') !== null) fail('broken json grade should miss');
+if (parseGrade(JSON.stringify(easyGrade))?.score !== easyGrade.score) fail('saved grade should round-trip');
 
 console.log('builder checks passed');
 console.log('easy budget', easy.budget, 'score', ref.score);
