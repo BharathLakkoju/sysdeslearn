@@ -17,6 +17,7 @@ export default function ProblemCard({ p }: { p: Problem }) {
         </span>
       </div>
       <h3 className="font-semibold">{p.title}</h3>
+      <p className="mt-1 text-xs text-brand-500">Build it on the board</p>
       <p className="mt-1 line-clamp-2 text-sm text-slate-500">{p.summary}</p>
       {(p.scaleLadder || p.failureModes) && <div className="mt-2 flex gap-1">{p.scaleLadder && <span className="chip" title="Has scale ladder">📈 ladder</span>}{p.failureModes && <span className="chip" title="Has failure drills">💥 drills</span>}</div>}
       <div className="mt-3 flex items-center justify-between text-xs text-slate-500">

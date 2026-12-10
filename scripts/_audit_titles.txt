@@ -1,0 +1,359 @@
+ab-testing	Medium		Design an A/B Experimentation Platform
+abuse-reporting-pipeline	Medium		Design an Abuse Reporting Pipeline
+ad-auction-rtb	Hard		Design a Real-Time Bidding Ad Exchange
+ad-click-aggregator	Hard		Design an Ad Click Aggregator
+ads-ctr-prediction	Hard		Design an Ads Click-Through Prediction System
+ai-image-generation-service	Hard		Design an AI Image Generation Service
+airbnb	Medium		Design Airbnb
+airline-reservation-lld	Hard		Design an Airline Reservation System (LLD)
+airline-seat-inventory	Hard		Design an Airline Seat Inventory System
+aml-transaction-monitoring	Hard		Design an AML Transaction Monitoring System
+anomaly-detection-system	Medium		Design an Anomaly Detection System
+api-gateway	Medium		Design an API Gateway
+api-key-management	Easy		Design an API Key Management System
+ar-world-anchors	Hard		Design an AR World Anchors Service
+artifact-registry	Medium		Design an Artifact and Container Registry
+atm	Medium		Design an ATM
+atm-network-switch	Medium		Design an ATM Network Switch
+audit-log-service	Medium		Design an Audit Log Service
+authentication-service	Medium		Design an Authentication Service
+autonomous-vehicle-data-pipeline	Hard		Design an Autonomous Vehicle Data Pipeline
+autoscaling-service	Medium		Design an Autoscaling Service
+avionics-message-bus	Hard		Design an Avionics Message Bus
+backup-and-restore	Medium		Design a Backup and Restore System
+bank-account-ledger-lld	Medium		Design a Bank Account System (transfers and concurrency)
+battery-management-cloud	Medium		Design a Cloud Battery Management and Health Platform
+betting-odds-engine	Hard		Design a Betting Odds Engine
+bike-sharing	Medium		Design a Bike Sharing System
+blackjack-lld	Medium		Design a Blackjack Game (LLD)
+block-storage-service	Hard		Design a Block Storage Service
+blog-platform	Easy		Design a Blogging Platform like Medium
+bloom-filter-service	Easy		Design a Bloom Filter Service
+blue-green-deploy	Medium		Design a Blue-Green Deployment System
+bookmyshow-lld	Medium		Design BookMyShow (Class Design)
+bot-detection	Hard		Design a Bot Detection System
+brokerage-trading-app	Hard		Design a Brokerage Trading App
+btree-index-engine	Medium		Design a B-Tree Storage Engine
+cache-consistency-service	Hard		Design a Cache Consistency Service
+cache-eviction-policies	Medium		Design a Cache with Pluggable Eviction
+calendar-lld	Medium		Design a Calendar Application (LLD)
+calendar-scheduling	Medium		Design a Calendar and Scheduling Service
+call-center-ivr	Hard		Design a Cloud Call Center and IVR
+can-bus-gateway	Medium		Design a CAN Bus Gateway
+canary-release-system	Medium		Design a Canary Release System
+captcha-service	Easy		Design a CAPTCHA Service
+car-rental-system	Medium		Design a Car Rental System
+cdn-design	Medium		Design a Content Delivery Network
+certificate-authority-pki	Hard		Design a Certificate Authority and PKI
+change-data-capture	Hard		Design a Change Data Capture System
+chaos-engineering-platform	Medium		Design a Chaos Engineering Platform
+chat-system	Hard		Design a Chat System (WhatsApp/Messenger)
+chatbot-platform	Hard		Design an LLM Chatbot Platform
+chess	Hard		Design Chess
+ci-cd-system	Medium		Design a CI/CD System
+circuit-breaker	Medium		Design a Circuit Breaker
+clickstream-analytics	Medium		Design a Clickstream Analytics Platform
+cloud-cost-allocation	Medium		Design a Cloud Cost Allocation and FinOps Platform
+cloud-gaming	Hard		Design a Cloud Gaming Platform
+code-execution-sandbox	Hard		Design a Code Execution Sandbox
+code-search	Hard		Design a Code Search Engine
+cold-storage-archive	Medium		Design a Cold Storage Archive Service
+collaborative-whiteboard	Medium		Design a Collaborative Whiteboard
+columnar-database	Hard		Design a Columnar Analytics Database
+comment-threading	Medium		Design a Nested Comment System (Reddit-like)
+comments-system	Medium		Design a Comments System
+config-management	Medium		Design a Distributed Configuration Management System
+connection-pool	Medium		Design a Connection Pool (concurrency)
+consent-management	Medium		Design a Consent Management Platform
+consistent-hashing-lld	Medium		Design a Consistent Hashing Ring (LLD)
+constellation-routing	Hard		Design Routing for a LEO Satellite Constellation
+container-orchestrator	Hard		Design a Container Orchestrator
+content-fingerprinting	Hard		Design a Content Fingerprinting System
+content-moderation-pipeline	Hard		Design a Content Moderation Pipeline
+copyright-detection	Hard		Design a Copyright Detection and Claims System
+coupon-discount-engine	Medium		Design a Coupon and Discount Engine
+credit-card-processing	Hard		Design a Credit Card Processing Network
+cricket-scoreboard-lld	Medium		Design a Cricket Scoreboard (LLD)
+crypto-exchange	Hard		Design a Cryptocurrency Exchange
+customer-support-ticketing	Medium		Design a Customer Support Ticketing System
+data-catalog-lineage	Medium		Design a Data Catalog with Lineage
+data-deduplication	Medium		Design a Large-Scale Data Deduplication System
+data-lake	Medium		Design a Data Lake
+data-loss-prevention	Hard		Design a Data Loss Prevention System
+data-quality-monitoring	Medium		Design a Data Quality Monitoring System
+data-warehouse	Hard		Design a Cloud Data Warehouse
+database-proxy-pooler	Medium		Design a Database Proxy and Connection Pooler
+dating-app-matching	Medium		Design a Dating App Matching System
+ddos-protection	Hard		Design a DDoS Protection System
+deduplicating-backup	Medium		Design a Deduplicating Backup System
+delivery-route-optimization	Hard		Design a Delivery Route Optimization System
+dependency-injection-lld	Hard		Design a Dependency Injection Container (LLD)
+digital-wallet	Medium		Design a Digital Wallet
+discord-voice-channels	Hard		Design Persistent Voice Channels (Discord-like)
+distributed-cache	Medium		Design a Distributed Cache
+distributed-file-system	Hard		Design a Distributed File System
+distributed-lock	Hard		Design a Distributed Lock Service
+distributed-sql-database	Hard		Design a Distributed SQL Database
+distributed-tracing	Medium		Design a Distributed Tracing System
+distributed-transactions-2pc	Hard		Design a Distributed Transaction Coordinator with 2PC
+dns-system	Medium		Design a Global DNS Service
+document-database	Medium		Design a Document Database
+document-ocr-pipeline	Medium		Design a Document OCR Pipeline
+document-version-history	Medium		Design Document Version History
+driver-dispatch	Hard		Design a Driver Dispatch System
+drone-delivery-control	Hard		Design a Drone Delivery Control System
+ebook-reading-sync	Easy		Design an E-book Reading Sync Service
+ecommerce-recommendations	Hard		Design E-commerce Product Recommendations
+election-voting-system	Hard		Design an Election Voting System
+elevator-system	Medium		Design an Elevator System
+email-client-lld	Medium		Design an Email Client (LLD)
+email-newsletter-sender	Medium		Design a Bulk Email Newsletter Platform
+email-system	Medium		Design an Email Service (Gmail-like)
+emergency-dispatch	Hard		Design an Emergency Dispatch System
+engine-test-control-system	Hard		Design an Engine Test Stand Control and Safety System
+eta-service	Hard		Design an ETA Service
+etl-pipeline	Medium		Design an ETL Pipeline Platform
+ev-charging-network	Medium		Design an EV Charging Network Platform
+event-bus	Easy		Design an In-Process Event Bus
+event-sourcing-platform	Hard		Design an Event Sourcing Platform
+exam-proctoring	Medium		Design an Online Exam Proctoring System
+fake-account-detection	Hard		Design a Fake Account Detection System
+fantasy-sports	Medium		Design a Fantasy Sports Platform
+feature-flags	Medium		Design a Feature Flag and Config Rollout Service
+federated-query-engine	Hard		Design a Federated Query Engine
+file-storage	Medium		Design Dropbox / Google Drive
+file-system	Medium		Design an In-Memory File System
+flash-sale-checkout	Hard		Design an E-commerce Checkout with Flash-Sale Inventory
+fleet-digital-twin	Medium		Design a Fleet Digital Twin Platform
+fleet-telematics	Medium		Design a Fleet Telematics Platform
+flight-booking	Hard		Design a Flight Booking System
+flight-data-analytics	Medium		Design a Flight Data Analytics Platform
+food-delivery	Hard		Design Food Delivery (DoorDash/Swiggy)
+food-ordering-lld	Medium		Design a Food Ordering App (Class Design)
+forex-trading-platform	Medium		Design a Forex Trading Platform
+forms-survey-builder	Easy		Design a Form and Survey Builder
+fraud-detection	Hard		Design a Real-time Fraud Detection System
+fraud-ring-detection	Hard		Design a Fraud Ring Detection System
+friend-suggestions	Medium		Design a Friend Suggestion System
+game-state-sync	Medium		Design a Game State Sync and Cloud Save Service
+gdpr-deletion-pipeline	Hard		Design a GDPR Data Deletion Pipeline
+geo-distributed-kv	Hard		Design a Geo-Distributed Key-Value Store
+geofencing-alerts	Medium		Design a Geofencing Alert System
+gift-card-system	Easy		Design a Gift Card System
+github-pull-requests	Hard		Design a Pull Request Review System (GitHub-like)
+google-docs	Hard		Design Google Docs (Collaborative Editing)
+google-drive-lld	Medium		Design Google Drive (LLD)
+graph-database	Hard		Design a Graph Database
+ground-station-scheduling	Hard		Design a Satellite Ground-Station Scheduling Service
+group-video-sfu	Hard		Design an SFU for Large Group Video Calls
+gym-management-lld	Easy		Design a Gym Management System (LLD)
+hard-real-time-scheduler	Hard		Design a Hard Real-Time Task Scheduler
+hardware-in-loop-simulation	Hard		Design a Hardware-in-the-Loop Simulation Platform
+hashtag-trending	Hard		Design a Hashtag Trending System
+hospital-management-lld	Medium		Design a Hospital Management System (LLD)
+hotel-booking	Medium		Design a Hotel Booking System
+hotel-channel-manager	Medium		Design a Hotel Channel Manager
+image-hosting-cdn	Easy		Design an Image Hosting Service with CDN
+image-search	Hard		Design an Image Search Engine
+in-game-chat	Medium		Design an In-Game Chat System
+in-memory-database	Hard		Design an In-Memory SQL-like Database
+incident-paging-system	Medium		Design an Incident Alerting and Paging System
+instagram	Medium		Design Instagram
+instant-bank-transfer-upi	Hard		Design an Instant Bank Transfer System like UPI
+intrusion-detection	Hard		Design an Intrusion Detection System
+inventory-management	Hard		Design an Inventory Management System
+invoicing-system	Easy		Design an Invoicing System
+iot-device-management	Hard		Design an IoT Device Management Platform
+job-scheduler	Medium		Design a Distributed Job Scheduler
+key-management-service	Hard		Design a Key Management Service
+key-value-store	Hard		Design a Distributed Key-Value Store (Dynamo)
+key-value-store-lld	Medium		Design an In-Memory Key-Value Store (LLD)
+kubernetes-scheduler	Hard		Design a Cluster Scheduler (Kubernetes-style)
+kyc-onboarding	Medium		Design a KYC Onboarding System
+launch-abort-system	Hard		Design a Launch Countdown and Abort System
+leaderboard	Easy		Design a Real-time Leaderboard
+ledger-system	Hard		Design a Double-Entry Ledger
+lfu-cache-lld	Hard		Design an LFU Cache (LLD)
+library-management	Easy		Design a Library Management System
+likes-counter	Medium		Design a Likes Counter
+link-preview-service	Easy		Design a Link Preview Service
+linkedin-feed	Hard		Design the LinkedIn Feed
+live-comments	Hard		Design Live Comments for Live Streams
+live-location-sharing	Medium		Design a Live Location Sharing Service
+live-quiz-platform	Medium		Design a Live Quiz Platform
+live-sports-scores	Medium		Design a Live Sports Scores Service
+live-streaming	Hard		Design Live Streaming (Twitch-like)
+llm-serving-platform	Hard		Design an LLM Serving Platform
+load-balancer	Medium		Design a Load Balancer (L4/L7)
+load-shedding-degradation	Medium		Design Load Shedding and Graceful Degradation
+loan-origination	Medium		Design a Loan Origination System
+log-aggregation	Medium		Design a Log Aggregation and Search System
+logger-framework	Medium		Design a Logging Framework
+loyalty-points	Medium		Design a Loyalty Points System
+lru-cache	Medium		Design an LRU Cache
+lsm-storage-engine	Hard		Design an LSM-Tree Storage Engine
+maps-navigation	Hard		Design Google Maps
+marketplace-escrow	Medium		Design a Marketplace Escrow Payment System
+matchmaking-service	Medium		Design a Matchmaking Service
+meeting-room-booking	Easy		Design a Meeting Room Booking System
+message-queue	Hard		Design a Distributed Message Queue (Kafka)
+metrics-monitoring	Medium		Design a Metrics & Monitoring System
+mfa-service	Medium		Design a Multi-Factor Authentication Service
+minesweeper-lld	Easy		Design Minesweeper (LLD)
+mission-control-dashboard	Medium		Design a Mission Control Live Dashboard
+ml-experiment-tracking	Easy		Design an ML Experiment Tracking System
+ml-feature-store	Hard		Design an ML Feature Store
+ml-training-platform	Hard		Design an ML Training Platform
+model-rollout-shadow	Medium		Design a Model Rollout System with Shadow and Canary
+model-serving-platform	Hard		Design a Model Serving Platform
+multi-region-disaster-recovery	Hard		Design Multi-Region Disaster Recovery
+multi-region-replication	Hard		Design Multi-Region Database Replication
+multi-tenant-saas	Hard		Design a Multi-Tenant SaaS Platform
+multiplayer-game-server	Hard		Design a Multiplayer Game Server
+music-recognition	Hard		Design a Music Recognition Service
+nearby-friends	Medium		Design Nearby Friends
+news-aggregator	Medium		Design a News Aggregator
+news-feed	Hard		Design a News Feed (Twitter/Facebook)
+notification-service-lld	Medium		Design a Notification Service (LLD)
+notification-system	Medium		Design a Notification System
+notion-block-editor	Hard		Design a Block-Based Document Editor (Notion-like)
+oauth-openid-provider	Hard		Design an OAuth 2.0 and OpenID Connect Provider
+object-store	Hard		Design an Object Store (S3-like)
+olap-engine	Hard		Design a Real-Time OLAP Engine
+online-auction	Medium		Design an Online Auction Platform
+online-auction-lld	Medium		Design an Online Auction System (LLD)
+online-classroom	Medium		Design an Online Classroom Platform
+online-ide	Hard		Design a Cloud IDE (Browser-Based Dev Environments)
+online-judge	Medium		Design an Online Judge
+online-schema-migration	Medium		Design an Online Schema Migration System
+order-book-lld	Hard		Design a Limit Order Book (LLD)
+order-management	Hard		Design an Order Management System
+ota-firmware-update	Hard		Design a Safe Over-the-Air Firmware Update System
+package-tracking	Easy		Design a Package Tracking System
+parking-finder	Easy		Design a Parking Finder
+parking-lot	Easy		Design a Parking Lot
+password-manager	Hard		Design a Password Manager
+pastebin	Easy		Design Pastebin
+payment-gateway	Hard		Design a Payment Gateway
+payment-system	Hard		Design a Payment System
+pinterest	Medium		Design Pinterest
+podcast-platform	Medium		Design a Podcast Platform
+polling-voting-system	Medium		Design a Live Polling and Voting System
+price-comparison	Medium		Design a Price Comparison Service
+priority-task-scheduler	Medium		Design a Priority Task Scheduler (delayed and recurring)
+product-catalog	Medium		Design a Product Catalog
+proximity-service	Medium		Design a Proximity Service
+pub-sub	Medium		Design an In-Memory Pub/Sub
+push-notification-platform	Medium		Design a Push Notification Platform
+quora-qa	Medium		Design a Q&A Platform like Quora
+quota-management	Medium		Design a Quota Management System
+raft-consensus-service	Hard		Design a Raft-Based Consensus Service
+rate-limiter	Medium		Design a Distributed Rate Limiter
+rate-limiter-lld	Medium		Design a Rate Limiter (Code)
+rbac-authorization-service	Medium		Design an RBAC Authorization Service
+read-replica-routing	Medium		Design a Read Replica Routing Layer
+realtime-analytics-dashboard	Medium		Design a Real-Time Analytics Dashboard
+recommendation-pipeline	Hard		Design a Recommendation Pipeline
+recommendation-system	Hard		Design a Recommendation System
+reddit	Medium		Design Reddit
+redundant-voting-controller	Hard		Design a Triple-Redundant Flight Computer (Voting)
+restaurant-reservation-lld	Medium		Design a Restaurant Reservation System (LLD)
+review-and-rating-system	Medium		Design a Review and Rating System
+ride-hailing	Hard		Design Uber / Ride Hailing
+ride-pooling	Hard		Design a Ride Pooling System
+ride-sharing-lld	Medium		Design Ride Sharing (Class Design)
+robot-teleoperation	Hard		Design a Robot Teleoperation System
+saga-orchestrator	Medium		Design a Saga Orchestrator
+satellite-command-uplink	Hard		Design a Satellite Command Uplink System
+schema-registry	Easy		Design a Schema Registry
+scooter-fleet-management	Medium		Design a Scooter Fleet Management Platform
+search-engine	Hard		Design a Search Engine / Document Search
+search-ranking-ltr	Hard		Design a Search Ranking System with Learning to Rank
+seasonal-game-leaderboards	Medium		Design Seasonal Game Leaderboards
+secrets-manager	Hard		Design a Secrets Manager
+semantic-search	Medium		Design a Semantic Search System
+sensor-data-platform	Medium		Design a Sensor Data Platform
+sensor-fusion-pipeline	Hard		Design a Sensor Fusion Pipeline
+serverless-platform	Hard		Design a Serverless Function Platform
+service-discovery	Medium		Design a Service Discovery System
+service-mesh	Hard		Design a Service Mesh
+session-management	Medium		Design a Session Management Service
+shard-manager	Hard		Design a Shard Manager
+shopping-cart	Easy		Design a Shopping Cart
+shopping-cart-lld	Easy		Design a Shopping Cart (LLD)
+slack-workspace	Hard		Design a Team Chat Workspace (Slack-like)
+smart-home-hub	Medium		Design a Smart Home Hub Platform
+sms-gateway	Medium		Design an SMS Gateway
+snake-and-ladder	Easy		Design Snake and Ladder
+snapshot-isolation-mvcc	Hard		Design an MVCC Snapshot Isolation Engine
+social-graph-service	Hard		Design a Social Graph Service
+social-network-lld	Medium		Design a Social Network (LLD)
+social-notifications-feed	Medium		Design a Social Notifications Feed
+space-debris-tracking	Hard		Design a Space Debris Tracking and Conjunction Alert System
+spam-detection	Medium		Design a Spam Detection System
+speech-to-text-pipeline	Hard		Design a Speech-to-Text Pipeline
+splitwise	Medium		Design Splitwise
+spotify-music-streaming	Medium		Design a Music Streaming Service like Spotify
+spreadsheet-formulas	Hard		Design a Spreadsheet with Formulas
+ssh-bastion-access	Medium		Design a Secure SSH Bastion and Access System
+sso-system	Medium		Design a Single Sign-On System
+status-page-system	Easy		Design a Status Page System
+stock-brokerage-lld	Hard		Design a Stock Brokerage Platform (LLD)
+stock-exchange	Hard		Design a Stock Exchange Matching Engine
+stories-feature	Medium		Design a Stories Feature
+stream-processing-engine	Hard		Design a Stream Processing Engine
+subscription-billing	Medium		Design a Subscription Billing System
+sudoku-lld	Easy		Design a Sudoku Game (LLD)
+task-management-jira	Medium		Design an Issue Tracker (Jira-like)
+task-queue-lld	Medium		Design a Task Queue (LLD)
+tax-calculation-service	Medium		Design a Tax Calculation Service
+telemetry-ingestion	Hard		Design a Vehicle Telemetry Ingestion Pipeline
+tenant-isolation	Hard		Design Tenant Isolation for a Shared Platform
+test-stand-archive	Medium		Design a High-Rate Sensor Data Archive and Query Service
+text-editor-undo-redo	Medium		Design a Text Editor with Undo/Redo
+thread-pool	Medium		Design a Thread Pool / Executor
+tic-tac-toe	Easy		Design Tic-Tac-Toe (N×N)
+ticket-booking	Medium		Design Ticketmaster / BookMyShow
+tiktok-short-video	Hard		Design a Short-Video Platform like TikTok
+time-series-database	Medium		Design a Time-Series Database
+time-sync-ptp-service	Medium		Design a Time Synchronization Service
+todo-app-lld	Easy		Design a Todo Application (LLD)
+top-k	Medium		Design Top-K Heavy Hitters
+traffic-prediction	Hard		Design a Traffic Prediction System
+traffic-signal-lld	Medium		Design a Traffic Signal Controller (LLD)
+train-reservation	Hard		Design a Train Reservation System
+transactional-outbox	Easy		Design a Transactional Outbox Event Publisher
+translation-service	Medium		Design a Machine Translation Service
+trie-autocomplete-lld	Medium		Design a Trie-Based Autocomplete (LLD)
+twitter-search	Hard		Design Twitter Search
+typeahead	Medium		Design Search Autocomplete (Typeahead)
+unique-id-generator	Easy		Design a Distributed Unique ID Generator
+url-router	Medium		Design an HTTP URL Router
+url-shortener	Easy		Design a URL Shortener
+url-shortener-lld	Easy		Design a URL Shortener (LLD)
+usage-metering-billing	Hard		Design a Usage Metering and Billing System
+user-presence	Medium		Design a User Presence System
+user-segmentation	Medium		Design a User Segmentation System
+vector-database	Hard		Design a Vector Database
+vehicle-charging-sessions	Medium		Design an EV Charging Session Management System
+vending-machine	Easy		Design a Vending Machine
+versioned-object-store	Medium		Design a Versioned Object Store
+video-streaming	Hard		Design YouTube / Netflix
+video-upload-pipeline	Medium		Design a Video Upload and Processing Pipeline
+virtual-events-platform	Hard		Design a Virtual Events Platform
+voting-system-lld	Medium		Design an Online Voting System (LLD)
+vpn-service	Medium		Design a VPN Service
+vulnerability-scanner	Medium		Design a Vulnerability Scanner
+waf-reverse-proxy	Medium		Design a Web Application Firewall and Reverse Proxy
+warehouse-robot-orchestration	Hard		Design a Warehouse Robot Orchestration System
+weather-data-service	Medium		Design a Weather Data Service
+web-crawler	Medium		Design a Web Crawler
+webhook-delivery	Medium		Design a Webhook Delivery System
+whatsapp-lld	Hard		Design WhatsApp (LLD)
+whatsapp-status	Medium		Design Ephemeral Stories (WhatsApp Status)
+wiki-search	Medium		Design Enterprise Wiki Search
+workflow-engine-lld	Hard		Design a Workflow Engine (LLD)
+workflow-orchestrator	Hard		Design a Durable Workflow Orchestrator
+write-ahead-log-service	Hard		Design a Distributed Write-Ahead Log Service
+zero-trust-network	Hard		Design a Zero Trust Network Access System
+zoom-video-conferencing	Hard		Design a Video Conferencing Service (Zoom-like)
